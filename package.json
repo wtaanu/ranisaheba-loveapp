@@ -1,0 +1,17 @@
+{
+  "name": "love-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "vercel": "^50.42.0"
+  }
+}

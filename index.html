@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Favorite Person</title>
+    <meta
+      name="description"
+      content="A personalized memory book, love letter, quizzes, and date invite."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <section class="gate-screen" id="gateScreen" aria-labelledby="gateTitle">
+        <div class="gate-card">
+          <p class="eyebrow">A private little corner of the internet</p>
+          <h1 id="gateTitle">Only for you, always.</h1>
+          <p class="gate-copy" id="gateCopy"></p>
+          <form id="accessForm" class="gate-form">
+            <label class="field">
+              <span id="passwordLabel">Create your password</span>
+              <input
+                id="accessPassword"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+            </label>
+            <label class="field hidden" id="confirmField">
+              <span>Confirm password</span>
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Enter it again"
+              />
+            </label>
+            <button type="submit" class="primary-button" id="accessButton">
+              Save and open
+            </button>
+            <p class="gate-note" id="gateHint"></p>
+            <p class="form-error" id="accessError" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <div class="welcome-overlay hidden" id="welcomeOverlay" aria-modal="true" role="dialog">
+        <div class="welcome-card">
+          <p class="eyebrow">A little before you continue</p>
+          <h2 id="welcomeMessageTitle">This one is for you.</h2>
+          <p class="welcome-message" id="welcomeMessage"></p>
+          <div class="welcome-player">
+            <div class="song-chip">
+              <span>Now playing</span>
+              <strong id="welcomeSongTitle"></strong>
+            </div>
+            <div class="video-frame">
+              <iframe
+                id="welcomePlayer"
+                title="Random love song"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <button class="primary-button" id="welcomeNextButton" type="button">
+            Next
+          </button>
+        </div>
+      </div>
+
+      <div class="click-gif-layer" id="clickGifLayer" aria-hidden="true"></div>
+
+      <main class="app hidden" id="app">
+        <header class="hero">
+          <nav class="topbar">
+            <span class="brand" id="brandSlug"></span>
+            <div class="topbar-actions">
+              <button class="ghost-button" id="notifyToggle" type="button">
+                Enable reminders
+              </button>
+              <a class="ghost-button" href="#thinking-about-me">Thinking about me</a>
+              <a class="ghost-button" href="#date-invite">Ask for a date</a>
+            </div>
+          </nav>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Made for <span id="partnerName"></span></p>
+              <h1 id="heroTitle"></h1>
+              <p class="hero-message" id="heroMessage"></p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#memory-book">Open memory book</a>
+                <a class="secondary-button" href="#countdown">See our next moment</a>
+              </div>
+            </div>
+
+            <aside class="hero-note">
+              <p class="note-label">Little promise</p>
+              <p id="promiseText"></p>
+            </aside>
+          </div>
+        </header>
+
+        <section class="section split-section" id="thinking-about-me">
+          <div class="section-heading">
+            <p class="eyebrow">Thinking about me</p>
+            <h2>Play a few tiny quizzes and let our love percentage do the flirting.</h2>
+          </div>
+          <div class="interactive-grid">
+            <article class="interactive-card">
+              <p class="note-label">Love percentage</p>
+              <p class="section-copy">
+                Every time she plays, the app calculates your current love percentage and sends the result to both of you.
+              </p>
+              <div id="quizList" class="quiz-stack"></div>
+              <button class="primary-button" id="quizSubmitButton" type="button">
+                Calculate our love percent
+              </button>
+              <p class="interactive-result" id="quizResult"></p>
+            </article>
+
+            <article class="interactive-card" id="miss-meter">
+              <p class="note-label">Miss meter</p>
+              <p class="section-copy">
+                If she misses you, she can set the meter and send that moment to both inboxes.
+              </p>
+              <label class="field">
+                <span>How much do you miss me today?</span>
+                <input id="missRange" type="range" min="0" max="100" value="72" />
+              </label>
+              <div class="meter-wrap">
+                <div class="meter-bar">
+                  <div class="meter-fill" id="meterFill"></div>
+                </div>
+                <p class="meter-value" id="meterValue">72%</p>
+              </div>
+              <textarea
+                id="missNote"
+                class="note-textarea"
+                rows="4"
+                placeholder="Optional note for me..."
+              ></textarea>
+              <button class="primary-button" id="missSubmitButton" type="button">
+                Send miss meter
+              </button>
+              <p class="interactive-result" id="missResult"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section split-section" id="love-notes">
+          <div class="section-heading">
+            <p class="eyebrow">Why I love you</p>
+            <h2>All the tiny reasons that become everything.</h2>
+          </div>
+          <div class="card-grid" id="reasonsGrid"></div>
+        </section>
+
+        <section class="section split-section" id="our-firsts">
+          <div class="section-heading">
+            <p class="eyebrow">Our firsts</p>
+            <h2>The hugs, kisses, and tiny beginnings that still live loudly in me.</h2>
+          </div>
+          <div class="card-grid" id="firstsGrid"></div>
+        </section>
+
+        <section class="section" id="countdown">
+          <div class="section-heading">
+            <p class="eyebrow">Next special moment</p>
+            <h2>A countdown to the date I already keep replaying in my head.</h2>
+          </div>
+          <div class="countdown-card">
+            <div>
+              <p class="countdown-label" id="nextEventLabel"></p>
+              <p class="countdown-date" id="nextEventDate"></p>
+            </div>
+            <div class="countdown-metrics" id="countdownMetrics"></div>
+          </div>
+        </section>
+
+        <section class="section" id="important-dates">
+          <div class="section-heading">
+            <p class="eyebrow">Timeline</p>
+            <h2>The dates that quietly changed my world.</h2>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section class="section" id="memory-book">
+          <div class="section-heading">
+            <p class="eyebrow">Memory book</p>
+            <h2>Every chapter still feels warm to me.</h2>
+          </div>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </section>
+
+        <section class="section split-section" id="open-when">
+          <div class="section-heading">
+            <p class="eyebrow">Open when...</p>
+            <h2>Little letters for the moments I cannot be right beside you.</h2>
+          </div>
+          <div class="note-accordion" id="openWhenList"></div>
+        </section>
+
+        <section class="section split-section" id="videos-songs">
+          <div class="section-heading">
+            <p class="eyebrow">Our soundtrack</p>
+            <h2>Songs, posts, and videos that feel like us.</h2>
+          </div>
+          <div class="media-grid" id="mediaGrid"></div>
+        </section>
+
+        <section class="section split-section" id="upcoming">
+          <div class="section-heading">
+            <p class="eyebrow">Upcoming moments</p>
+            <h2>Everything I am already looking forward to with you.</h2>
+          </div>
+          <div class="upcoming-grid" id="upcomingGrid"></div>
+        </section>
+
+        <section class="section split-section" id="future-memories">
+          <div class="section-heading">
+            <p class="eyebrow">Still to add</p>
+            <h2>Space for the stories we have not lived yet.</h2>
+          </div>
+          <div class="future-card">
+            <p id="futureMemoriesIntro"></p>
+            <ul id="futureMemoryIdeas" class="future-list"></ul>
+          </div>
+        </section>
+
+        <section class="section invite-section" id="date-invite">
+          <div class="section-heading">
+            <p class="eyebrow">One more question</p>
+            <h2 id="inviteQuestion"></h2>
+          </div>
+          <div class="invite-card">
+            <p id="inviteDetails"></p>
+            <div class="invite-actions">
+              <button class="primary-button" type="button" id="yesButton">Yes, absolutely</button>
+              <button class="secondary-button" type="button" id="maybeButton">Tell me more</button>
+            </div>
+            <p class="invite-status" id="inviteStatus"></p>
+          </div>
+        </section>
+
+        <section class="section split-section" id="show-my-love">
+          <div class="section-heading">
+            <p class="eyebrow">If I had to show my love right now</p>
+            <h2>If I would have to show my love to you right now, let me tell you how.</h2>
+          </div>
+          <div class="interactive-card final-love-card">
+            <button class="primary-button" type="button" id="viewLoveButton">View</button>
+            <div class="hidden final-love-media" id="finalLoveMedia">
+              <iframe id="finalLoveFrame" title="A romantic gif moment" loading="lazy"></iframe>
+              <p><a id="finalLoveLink" class="media-link" target="_blank" rel="noreferrer">Open in a new tab</a></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
